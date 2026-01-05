@@ -101,16 +101,14 @@ func exctractArchive(
 				)
 				outputPath += fileType.Extension()
 			}
-
-			log.Printf("Extracting %s", outputPath)
-
-			err = os.WriteFile(outputPath, fileData, os.ModePerm)
-			if err != nil {
-				return err
-			}
-
 		}
 
+		log.Printf("Extracting %s", outputPath)
+
+		err = os.WriteFile(outputPath, fileData, os.ModePerm)
+		if err != nil {
+			return err
+		}
 	}
 
 	return nil
